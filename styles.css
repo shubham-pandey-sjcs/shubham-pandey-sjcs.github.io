@@ -11,3 +11,21 @@
 @media(max-width:650px){.signal-grid,.portfolio-build-grid{grid-template-columns:1fr}.signal-tile{min-height:170px}.signal-tile strong{font-size:clamp(1.45rem,6vw,2.3rem)}.portfolio-build{min-height:270px}.portfolio-build h3{font-size:clamp(1.7rem,7vw,2.4rem)}.top nav{display:flex;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;width:100%;order:3;padding-bottom:10px}.top{height:auto;min-height:70px;flex-wrap:wrap;padding:14px 20px}.top nav a{white-space:nowrap;font-size:.8rem}.top .head-right{margin-left:auto}.section{scroll-margin-top:125px}.hero{min-height:auto}.hero h1{font-size:clamp(3.3rem,13vw,5.6rem)}}
 @media(max-width:420px){.signal-tile{padding:18px}.signal-tile strong{font-size:clamp(1.3rem,7vw,1.8rem)}.portfolio-build{padding:20px}.hero h1{font-size:clamp(2.8rem,12vw,4.2rem)}.section h2{font-size:clamp(2.4rem,10vw,4rem)}}
 @media(prefers-reduced-motion:reduce){.portfolio-build,.portfolio-build:before{transition:none}.portfolio-build:hover{transform:none}}
+
+/* v3.2: connectors remain geometrically centered at all zoom levels */
+.diagram{align-items:center;}
+.diagram .node{flex-shrink:0;}
+.diagram .edge{align-self:center;flex:1 1 20px;min-width:12px;max-width:55px;height:2px;margin:0 3px;background:#42556b;position:relative;transform:none;}
+.diagram .edge::after{content:"";position:absolute;right:-1px;top:50%;width:8px;height:8px;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);transform:translateY(-50%) rotate(45deg);font-size:0;line-height:0;}
+.diagram .edge.active{background:var(--cyan);box-shadow:0 0 12px var(--cyan);}
+.diagram .node.active{transform:none;box-shadow:0 0 35px #55eed73d;}
+@media(max-width:720px){.diagram .edge{min-width:8px;margin:0 2px}.diagram .edge::after{width:6px;height:6px}}
+
+/* v3.4 — résumé call-to-action appears only after the full portfolio */
+.resume-finale{position:relative;isolation:isolate;padding-block:clamp(5rem,10vw,9rem);border-top:1px solid rgba(116,231,215,.24);text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,rgba(48,161,171,.16),transparent 65%)}
+.resume-finale-inner{width:min(100%,960px);margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.resume-finale h2{font-size:clamp(2rem,5.5vw,5.3rem);line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere;margin:1.2rem 0}
+.resume-finale p{max-width:650px;margin:1.2rem auto 2rem;color:#b6c4d1;font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.7}
+.resume-finale-actions{display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap}
+.resume-finale-actions .pill{max-width:100%;text-align:center;white-space:normal}
+@media(max-width:560px){.resume-finale-actions{flex-direction:column;align-items:stretch}.resume-finale-actions .pill{justify-content:center}}
