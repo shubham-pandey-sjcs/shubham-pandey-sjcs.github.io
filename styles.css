@@ -29,3 +29,27 @@
 .resume-finale-actions{display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap}
 .resume-finale-actions .pill{max-width:100%;text-align:center;white-space:normal}
 @media(max-width:560px){.resume-finale-actions{flex-direction:column;align-items:stretch}.resume-finale-actions .pill{justify-content:center}}
+
+/* v3.5: geometrically centered diagram connectors, no font glyph arrows.
+   Centerline and arrowhead share the same absolute 50% vertical coordinate. */
+.diagram .edge {
+  align-self: center; position: relative; display: block;
+  flex: 1 1 24px; min-width: 12px; max-width: 64px;
+  height: 2px; margin: 0 7px 0 3px;
+  background: linear-gradient(90deg, #52647a, #64edda);
+  transform: none; overflow: visible;
+}
+.diagram .edge::after, .diagram .edge:after {
+  content: ""; display: block; position: absolute;
+  right: -1px; top: 50%; left: auto;
+  width: 9px; height: 9px; padding: 0; margin: 0;
+  border: 0; border-radius: 0; background: #64edda;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 0 70%, 53% 50%, 0 30%);
+  transform: translateY(-50%);
+  font-size: 0; line-height: 0; box-shadow: none;
+}
+.diagram .edge.active { background: #64edda; box-shadow: 0 0 10px #64edda66; }
+@media (max-width:720px) {
+ .diagram .edge { min-width: 8px; margin: 0 4px 0 1px; }
+ .diagram .edge::after { width: 7px; height: 7px; }
+}
